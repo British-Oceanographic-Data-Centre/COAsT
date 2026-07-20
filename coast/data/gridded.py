@@ -711,7 +711,7 @@ class Gridded(Coast):  # TODO Complete this docstring
                 if lims[0] < lims[1]:  # usual case
                     dataset = dataset.isel(y_dim=range(lims[2], lims[3]), x_dim=range(lims[0], lims[1]))
                 else:  # longitude  wrap around
-                    nx = dataset.dims["x_dim"]
+                    nx = dataset.sizes["x_dim"]
                     ds1 = dataset.isel(y_dim=range(lims[2], lims[3]), x_dim=range(lims[0], nx))
                     ds2 = dataset.isel(y_dim=range(lims[2], lims[3]), x_dim=range(0, lims[1]))
                     dataset = xr.concat([ds1, ds2], dim="x_dim")
