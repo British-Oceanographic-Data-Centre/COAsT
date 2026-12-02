@@ -8,7 +8,7 @@ with open("README.md", "r") as fh:
 PACKAGE = SimpleNamespace(
     **{
         "name": "COAsT",
-        "version": "3.3.1",
+        "version": "3.4.0",
         "description": "This is the Coast Ocean Assessment Tool",
         "long_description": long_description,
         "long_description_content_type": "text/markdown",
@@ -24,15 +24,15 @@ PACKAGE = SimpleNamespace(
             "Intended Audience :: Science/Research",
             "Topic :: Scientific/Engineering :: Hydrology",
             "Programming Language :: Python :: 3",
-            "Programming Language :: Python :: 3.8",
-            "Programming Language :: Python :: 3.9",
             "Programming Language :: Python :: 3.10",
+            "Programming Language :: Python :: 3.11",
+            "Programming Language :: Python :: 3.12",
         ],
         "keywords": ["NEMO", "shallow water", "ocean assessment"],
         "project_urls": {"documentation": "https://british-oceanographic-data-centre.github.io/COAsT/"},
         "install_requires": [
             "cython==0.29.37",
-            "PyYAML==5.4.1",
+            "PyYAML>=6.0,<7",
             "oyaml==1.0",
             "pytest==7.1.1",
             "pytest-mock==3.7.0",
@@ -63,7 +63,7 @@ PACKAGE = SimpleNamespace(
             # "xesmf>=0.3.0",  # Optional. Not part of main package
             # "esmpy>=8.0.0",  # Optional. Not part of main package
         ],
-        "python_requires": ">3.8,<3.13",
+        "python_requires": ">=3.10,<3.13",
         "packages": ["coast", "coast.data", "coast._utils", "coast.diagnostics"],
         "include_package_data": True,
         "github": "British-Oceanographic-Data-Centre",
