@@ -40,6 +40,10 @@ jobs:
           conda activate coast
       - name: prep exec notebooks
         run: |
+          CONDA_BASE=$(conda info --base)
+          source "${CONDA_BASE}/etc/profile.d/conda.sh"
+          conda activate coast
+          python --version
           conda info
           conda list
           conda config --show
@@ -49,6 +53,6 @@ jobs:
           unzip COAsT_example_files.zip && mv COAsT_example_files ./example_scripts/notebook_tutorials/runnable_notebooks/tidegauge/example_files
           mkdir -p ./example_scripts/notebook_tutorials/markdown/tidegauge
           ls ./example_scripts/notebook_tutorials
-          pip install .
+          python -m pip install .
           mv config ./example_scripts/notebook_tutorials/runnable_notebooks/tidegauge/config
-          bash notebook_to_md.sh tidegauge
+          bash notebook_to_md.sh tidegauge  
