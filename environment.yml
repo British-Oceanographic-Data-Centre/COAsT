@@ -31,5 +31,5 @@ dependencies:
   - spyder==6.0.7
   - jupyterlab==4.4.3
   - aiohttp==3.11.13
-  - PyYAML>=5.4.1
+  - PyYAML>=6.0,<7
   - oyaml==1.0
