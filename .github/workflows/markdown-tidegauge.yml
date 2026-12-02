@@ -1,6 +1,3 @@
-
-
-
 name: notebook_to_md (tidegauge)
 on: pull_request
 jobs:
@@ -38,6 +35,7 @@ jobs:
           source "${CONDA_BASE}/etc/profile.d/conda.sh"
           conda env update --prune --file external/environment.yml
           conda activate coast
+          
       - name: prep exec notebooks
         run: |
           CONDA_BASE=$(conda info --base)
