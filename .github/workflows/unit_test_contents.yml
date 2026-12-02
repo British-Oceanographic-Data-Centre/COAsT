@@ -19,7 +19,8 @@ jobs:
         with:
           miniforge-variant: Miniforge3
           miniforge-version: latest
-          auto-activate-base: false
+          auto-activate: false
+          conda-remove-defaults: true
       - name: Generate contents.
         run: |
           CONDA_BASE=$(conda info --base)

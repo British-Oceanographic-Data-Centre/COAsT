@@ -22,7 +22,8 @@ jobs:
         with:
           miniforge-variant: Miniforge3
           miniforge-version: latest
-          auto-activate-base: false
+          auto-activate: false
+          conda-remove-defaults: true
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip virtualenv
