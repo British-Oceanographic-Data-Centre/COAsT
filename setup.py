@@ -57,7 +57,7 @@ PACKAGE = SimpleNamespace(
             "cartopy==0.23.0",
             "h5py==3.6.0",
             "zarr==2.18.2",
-            "pip==25.1.1",
+            "pip==26.3",
             "spyder==6.0.7",
             "jupyterlab==4.4.3",
             # "xesmf>=0.3.0",  # Optional. Not part of main package
