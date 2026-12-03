@@ -49,6 +49,9 @@ authors:
  - family-names: "Juarez Olaya"
    given-names: "Magda"
    orcid: "https://orcid.org/0009-0000-1736-8192"
-title: "British-Oceanographic-Data-Centre/COAsT: v3.3.2"
-version: v3.3.2
-date-released: 2026-02-12
+ - family-names: "Boland"
+   given-names: "Emma"
+   orcid: "https://orcid.org/0000-0003-2430-7763"
+title: "British-Oceanographic-Data-Centre/COAsT: v3.4.0"
+version: v3.4.0
+date-released: 2026-12-03

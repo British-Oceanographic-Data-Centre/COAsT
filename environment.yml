@@ -3,7 +3,7 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - python>=3.9
+  - python>=3.10,<3.13
   - cython==0.29.37
   - cartopy==0.23.0
   - gsw==3.6.19
@@ -31,5 +31,5 @@ dependencies:
   - spyder==6.0.7
   - jupyterlab==4.4.3
   - aiohttp==3.11.13
-  - PyYAML==5.4.1
+  - PyYAML>=6.0,<7
   - oyaml==1.0
