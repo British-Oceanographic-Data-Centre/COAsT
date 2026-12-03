@@ -128,8 +128,13 @@ class Transect:
                 tran_y_ind, tran_x_ind = self.process_transect_indices(
                     gridded, np.asarray(tran_y_ind), np.asarray(tran_x_ind)
                 )
-            elif y_indices is not None and x_indices is not None: # y_indices increasing != latitude increasing near N pole
-                if gridded.dataset.latitude[y_indices[0], x_indices[0]] > gridded.dataset.latitude[y_indices[-1], x_indices[-1]]:
+            elif (
+                y_indices is not None and x_indices is not None
+            ):  # y_indices increasing != latitude increasing near N pole
+                if (
+                    gridded.dataset.latitude[y_indices[0], x_indices[0]]
+                    > gridded.dataset.latitude[y_indices[-1], x_indices[-1]]
+                ):
                     y_indices = y_indices[::-1]
                     x_indices = x_indices[::-1]
                 tran_y_ind, tran_x_ind = self.process_transect_indices(gridded, y_indices, x_indices)
@@ -397,7 +402,6 @@ class TransectF(Transect):
         longitude[dr_s] = u_ds.longitude.values[dr_s]
         e1[dr_s] = u_ds.e1.values[dr_s]
         e2[dr_s] = u_ds.e2.values[dr_s]
-
 
         # v flux (- in)
         velocity[:, :, dr_e] = -v_ds.v_velocity.to_masked_array()[:, :, dr_e + 1]
