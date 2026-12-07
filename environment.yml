@@ -6,6 +6,7 @@ dependencies:
   - python>=3.10,<3.13
   - cython==0.29.37
   - cartopy==0.23.0
+  - cryptography>=41.0.5,<46
   - gsw==3.6.19
   - xarray==2023.7.0
   - h5py==3.6.0
