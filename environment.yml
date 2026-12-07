@@ -7,7 +7,7 @@ dependencies:
   - cython==0.29.37
   - cartopy==0.23.0
   - gsw==3.6.19
-  - xarray[complete]==2023.7.0
+  - xarray==2023.7.0
   - h5py==3.6.0
   - netCDF4==1.5.8
   - zarr==2.18.2
@@ -16,7 +16,6 @@ dependencies:
   - pytest-mock==3.7.0
   - numpy==1.26.4
   - dask==2024.8.0
-  - dask[complete]==2024.8.0
   - matplotlib==3.8.4
   - scipy==1.13.1
   - utide==0.3.1
