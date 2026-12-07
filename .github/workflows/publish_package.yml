@@ -57,8 +57,8 @@ jobs:
           ./generate_conda_meta.sh
           cat conda/meta.yaml
       - name: Publish Package to Anaconda
-        uses: fcakyon/conda-publish-action@v1.3
+        uses: paulscherrerinstitute/conda-publish-action@master
         with:
           subdir: "conda"
           anacondatoken: ${{ secrets.ANACONDA_TOKEN }}
-          platforms: 'win osx linux'
+          packagename: 'COAsT'
