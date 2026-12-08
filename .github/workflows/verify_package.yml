@@ -22,13 +22,17 @@ jobs:
           miniforge-version: latest
           auto-activate: false
           conda-remove-defaults: true
+          use-mamba: true
+
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
           CONDA_BASE=$(conda info --base)
           source "${CONDA_BASE}/etc/profile.d/conda.sh"
-          conda env update --prune --file environment.yml 
+          sed "s/^  - python>=3.10,<3.13$/  - python=${{ matrix.python-version }}/" \
+            environment.yml > "$RUNNER_TEMP/environment.yml"
+          mamba env update --prune -n coast -f "$RUNNER_TEMP/environment.yml"
           conda activate coast
+          python --version
       - name: Lint with flake8
         run: |
           pip install flake8
@@ -41,7 +45,6 @@ jobs:
           CONDA_BASE=$(conda info --base)
           source "${CONDA_BASE}/etc/profile.d/conda.sh"
           conda config --set verbosity 3 --env
-          conda env update --prune --file environment.yml 
           conda activate coast
           sudo apt-get update
           sudo apt-get install -y libgeos-dev
