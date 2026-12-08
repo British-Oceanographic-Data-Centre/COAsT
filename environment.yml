@@ -28,8 +28,8 @@ dependencies:
   - pydap==3.5.0
   - lxml>=4.92,<6
   - requests==2.32.3
-  - spyder==6.0.7
-  - jupyterlab==4.4.3
+  #- spyder==6.0.7      # not strictly needed for COAsT, but useful for development
+  #- jupyterlab==4.4.3  # not strictly needed for COAsT, but useful for development
   - aiohttp==3.11.13
   - PyYAML>=6.0,<7
   - oyaml==1.0
