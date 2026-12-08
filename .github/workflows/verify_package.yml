@@ -32,6 +32,7 @@ jobs:
             environment.yml > "$RUNNER_TEMP/environment.yml"
           conda env update --prune --file "$RUNNER_TEMP/environment.yml" 
           conda activate coast
+          python -m pip install -e .
           python --version
       - name: Lint with flake8
         run: |
