@@ -22,7 +22,6 @@ jobs:
           miniforge-version: latest
           auto-activate: false
           conda-remove-defaults: true
-          use-mamba: true
 
       - name: Install dependencies
         run: |
@@ -30,7 +29,7 @@ jobs:
           source "${CONDA_BASE}/etc/profile.d/conda.sh"
           sed "s/^  - python>=3.10,<3.13$/  - python=${{ matrix.python-version }}/" \
             environment.yml > "$RUNNER_TEMP/environment.yml"
-          mamba env update --prune -n coast -f "$RUNNER_TEMP/environment.yml"
+          conda env create -n coast -f "$RUNNER_TEMP/environment.yml"
           conda activate coast
           python --version
       - name: Lint with flake8
