@@ -34,32 +34,26 @@ PACKAGE = SimpleNamespace(
             "cython>=3.0",
             "PyYAML>=6.0,<7",
             "oyaml>=1.0",
-
             # Testing
             "pytest>=8.4,<9",
             "pytest-mock>=3.15",
-
             # Core scientific stack
             "numpy==1.26.4",
             "dask==2024.8.0",
             "dask[complete]==2024.8.0",
             "xarray[complete]==2023.7.0",
-
             "matplotlib>=3.10",
             "netCDF4>=1.7.4",
             "scipy>=1.15.2",
             "gsw>=3.6.20",
             "utide>=0.3.1",
-
             "scikit-learn==1.6.1",
             "scikit-image==0.24.0",
             "statsmodels==0.14.4",
-
             # Data access
             "pydap>=3.5.9",
             "requests>=2.34",
             "aiohttp>=3.14",
-
             # Utilities
             "pytz>=2026.3",
             "pandas<3",
@@ -68,10 +62,8 @@ PACKAGE = SimpleNamespace(
             "pyproj>=3.7",
             "cartopy>=0.25",
             "h5py>=3.16",
-
             # Avoid zarr v3 until tested
             "zarr>=2.18.3,<3",
-
             "pip>=25.1.1",
             # "spyder==6.0.7",      # not strictly needed for COAsT, but useful for development
             # "jupyterlab==4.4.3",  # not strictly needed for COAsT, but useful for development
