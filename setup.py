@@ -55,7 +55,7 @@ PACKAGE = SimpleNamespace(
             "tqdm==4.67.1",
             "pyproj==3.6.1",
             "cartopy==0.23.0",
-            "h5py==3.6.0",
+            "h5py==3.11.0",
             "zarr==2.18.2",
             "pip==25.1.1",
             # "spyder==6.0.7",      # not strictly needed for COAsT, but useful for development
