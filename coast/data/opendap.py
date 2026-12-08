@@ -5,7 +5,6 @@ from typing import Optional
 from xarray.backends import PydapDataStore
 from xarray import Dataset, open_dataset
 from pydap.client import open_url
-from pydap.cas.get_cookies import setup_session
 import requests
 
 CASTGC = "CASTGC"
@@ -51,6 +50,8 @@ class OpendapInfo:
         Returns:
             The instantiated OPeNDAP accessor.
         """
+        from pydap.cas.get_cookies import setup_session
+        
         session = setup_session(cas_url, username, password)
         session.cookies.set(CASTGC, session.cookies.get_dict()[CASTGC])
         return cls(url, session)

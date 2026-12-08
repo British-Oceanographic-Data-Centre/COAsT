@@ -1,35 +1,22 @@
-name: coast
+name: coast-312b
+
 channels:
   - conda-forge
   - nodefaults
+
 dependencies:
-  - python>=3.10,<3.13
-  - cython>=0.29.37
-  - cartopy>=0.23.0
-  - cryptography>=41.0.5,<46
-  - gsw>=3.6.19
-  - xarray>=2023.7.0
-  - h5py>=3.11.0
-  - netCDF4>=1.5.8
-  - zarr>=2.18.2
+  #- python>=3.10,<3.13
+  - python==3.12
+
+  # Ensure consistent build tooling
   - pip>=25.1.1
-  - pytest>=7.1.1
-  - pytest-mock>=3.7.0
-  - numpy>=1.26.4
-  - dask>=2024.8.0
-  - matplotlib>=3.8.4
-  - scipy>=1.13.1
-  - utide>=0.3.1
-  - scikit-learn>=1.6.1
-  - tqdm>=4.67.1
-  - pyproj>=3.6.1
-  - scikit-image>=0.24.0
-  - statsmodels>=0.14.4
-  - pydap>=3.5.0
-  - lxml>=4.92,<6
-  - requests>=2.32.3
-  #- spyder==6.0.7      # not strictly needed for COAsT, but useful for development
-  #- jupyterlab==4.4.3  # not strictly needed for COAsT, but useful for development
-  - aiohttp>=3.11.13
-  - PyYAML>=6.0,<7
-  - oyaml>=1.0
+  - setuptools>=84
+  - wheel
+
+  # Ensure stable test environment
+  - pytest>=8.4,<9
+  - pytest-mock>=3.15
+
+  # Optional developer tools
+  # - spyder==6.0.7
+  # - jupyterlab==4.4.3
