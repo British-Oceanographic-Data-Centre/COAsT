@@ -1,12 +1,11 @@
-name: coast-312b
+name: coast
 
 channels:
   - conda-forge
   - nodefaults
 
 dependencies:
-  #- python>=3.10,<3.13
-  - python==3.12
+  - python>=3.10,<3.13
 
   # Ensure consistent build tooling
   - pip>=25.1.1
