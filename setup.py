@@ -49,7 +49,7 @@ PACKAGE = SimpleNamespace(
             "scikit-image==0.24.0",
             "statsmodels==0.14.4",
             "pydap==3.5.0",
-            "lxml>=5.2,<6",  # Required for pydap CAS parsing,
+            "lxml>=4.9.2,<6",  # Required for pydap CAS parsing,
             "requests==2.32.3",
             "aiohttp==3.11.13",
             "tqdm==4.67.1",
