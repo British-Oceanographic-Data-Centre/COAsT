@@ -42,18 +42,33 @@ def test_open_dataset(opendap_info, mocker, chunking):
 
 def test_from_cas(mocker):
     """Test that an OPeNDAP accessor is instantiated with the correct parameters."""
-    mocker.sentinel.session = mocker.Mock()
-    mocker.sentinel.session.cookies.get_dict.return_value = {"CASTGC": mocker.sentinel.castgc}
+    import pydap.cas.get_cookies
 
-    setup_session = mocker.patch("coast.data.opendap.setup_session", return_value=mocker.sentinel.session)
+    mocker.sentinel.session = mocker.Mock()
+    mocker.sentinel.session.cookies.get_dict.return_value = {CASTGC: mocker.sentinel.castgc}
+
+    setup_session = mocker.patch(
+        "pydap.cas.get_cookies.setup_session",
+        return_value=mocker.sentinel.session,
+    )
 
     opendap_info = OpendapInfo.from_cas(
-        mocker.sentinel.url, mocker.sentinel.cas_url, mocker.sentinel.username, mocker.sentinel.password
+        mocker.sentinel.url,
+        mocker.sentinel.cas_url,
+        mocker.sentinel.username,
+        mocker.sentinel.password,
     )
 
     assert isinstance(opendap_info, OpendapInfo)
     assert opendap_info.url == mocker.sentinel.url
-    assert opendap_info.session == mocker.sentinel.session
-    assert setup_session.called_with(mocker.sentinel.cas_url, mocker.sentinel.username, mocker.sentinel.password)
-    assert mocker.sentinel.session.cookies.set.called_with(CASTGC, mocker.sentinel.castgc)
-    assert opendap_info.session == mocker.sentinel.session
+    assert opendap_info.session is mocker.sentinel.session
+
+    setup_session.assert_called_once_with(
+        mocker.sentinel.cas_url,
+        mocker.sentinel.username,
+        mocker.sentinel.password,
+    )
+    mocker.sentinel.session.cookies.set.assert_called_once_with(
+        CASTGC,
+        mocker.sentinel.castgc,
+    )
