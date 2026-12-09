@@ -51,7 +51,7 @@ PACKAGE = SimpleNamespace(
             "scikit-image==0.24.0",
             "statsmodels==0.14.4",
             # Data access
-            "pydap>=3.5.9",
+            "pydap>=3.5.9,<3.5.11",  # pydap.cas.get_cookies gets removed in newer versions.
             "requests>=2.34",
             "aiohttp>=3.14",
             # Utilities
