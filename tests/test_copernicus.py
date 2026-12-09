@@ -23,8 +23,10 @@ def test_get_url(copernicus, mocker):
     url = copernicus.get_url(mocker.sentinel.product)
 
     assert url == mocker.sentinel.url
-    assert mocker.sentinel.template.format.called_with(mocker.sentinel.database, mocker.sentinel.product)
-
+    mocker.sentinel.template.format.assert_called_once_with(
+        mocker.sentinel.database,
+        mocker.sentinel.product,
+    )
 
 def test_from_copernicus(copernicus, mocker):
     """Test that a Product is instantiated with the correct parameters."""
