@@ -54,7 +54,7 @@ jobs:
           python -m pip install .
           sudo apt-get update
           sudo apt-get install -y libgeos-dev
-          pip install cartopy==0.21.0
+          #pip install cartopy==0.21.0
           pip install zarr
           pip install xarray[complete]
           pip install aiohttp requests
