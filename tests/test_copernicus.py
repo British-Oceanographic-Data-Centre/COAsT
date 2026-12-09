@@ -28,6 +28,7 @@ def test_get_url(copernicus, mocker):
         mocker.sentinel.product,
     )
 
+
 def test_from_copernicus(copernicus, mocker):
     """Test that a Product is instantiated with the correct parameters."""
     from_cas = mocker.patch("coast.data.opendap.OpendapInfo.from_cas", return_value=mocker.sentinel.product)
