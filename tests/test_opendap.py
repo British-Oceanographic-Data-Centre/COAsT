@@ -42,6 +42,8 @@ def test_open_dataset(opendap_info, mocker, chunking):
 
 def test_from_cas(mocker):
     """Test that an OPeNDAP accessor is instantiated with the correct parameters."""
+    import pydap.cas.get_cookies
+    
     mocker.sentinel.session = mocker.Mock()
     mocker.sentinel.session.cookies.get_dict.return_value = {CASTGC: mocker.sentinel.castgc}
 
