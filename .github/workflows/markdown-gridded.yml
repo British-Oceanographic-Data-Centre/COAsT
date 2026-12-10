@@ -47,7 +47,11 @@ jobs:
           conda config --show
           cd $GITHUB_WORKSPACE/external
           sudo apt install wget unzip -y
-          wget -q https://linkedsystems.uk/erddap/files/COAsT_example_files/COAsT_example_files.zip
+          wget --show-progress --server-response \
+            --tries=5 --waitretry=30 --timeout=120 \
+            --retry-on-http-error=429,500,502,503,504 \
+            https://linkedsystems.uk/erddap/files/COAsT_example_files/COAsT_example_files.zip
+          #wget -q https://linkedsystems.uk/erddap/files/COAsT_example_files/COAsT_example_files.zip
           unzip COAsT_example_files.zip && mv COAsT_example_files ./example_scripts/notebook_tutorials/runnable_notebooks/gridded/example_files
           mkdir -p ./example_scripts/notebook_tutorials/markdown/gridded
           ls ./example_scripts/notebook_tutorials
