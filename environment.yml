@@ -18,4 +18,5 @@ dependencies:
 
   # Optional developer tools
   # - spyder==6.0.7
-  # - jupyterlab==4.4.3
+  - jupyterlab
+  - nbconvert
