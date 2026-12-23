@@ -80,6 +80,7 @@ class Gridded(Coast):  # TODO Complete this docstring
         self.set_dimension_mapping()
         self.set_variable_mapping()
         lims = kwargs.get("lims", [])
+        no_depths = kwargs.get("no_depths", False)
         if self.fn_data is not None:
             self.load(self.fn_data, chunks, multiple)
 
@@ -106,7 +107,8 @@ class Gridded(Coast):  # TODO Complete this docstring
             # Trim domain size if self.data is smaller
             if self.fn_data is not None:
                 dataset_domain = self.trim_domain_size(dataset_domain)
-            self.set_timezero_depths(dataset_domain, **kwargs)  # THIS ADDS TO dataset_domain. Should it be 'return'ed
+            if not no_depths:
+                self.set_timezero_depths(dataset_domain, **kwargs)  # THIS ADDS TO dataset_domain. Should it be 'return'ed
             # (as in trim_domain_size) or is implicit OK?
             self.merge_domain_into_dataset(dataset_domain)
             debug(f"Initialised {get_slug(self)}")
