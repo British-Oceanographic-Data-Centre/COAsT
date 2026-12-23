@@ -709,7 +709,7 @@ class Gridded(Coast):  # TODO Complete this docstring
             # subsetting will wrap longitude across dateline if 1st longitude is larger than 2nd.
             if "x_dim" in dataset.dims:
                 if lims[0] < lims[1]:  # usual case
-                    dataset = dataset.isel(y_dim=range(lims[2], lims[3]), x_dim=range(lims[0], lims[1]))
+                    dataset = dataset.isel(y_dim=range(lims[2], lims[3]), x_dim=range(lims[0], lims[1])) #jth should this be lims[3]+1 and lims[1]+1 ?
                 else:  # longitude  wrap around
                     nx = dataset.sizes["x_dim"]
                     ds1 = dataset.isel(y_dim=range(lims[2], lims[3]), x_dim=range(lims[0], nx))
