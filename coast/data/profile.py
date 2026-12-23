@@ -607,7 +607,44 @@ class Profile(Indexed):
         self.dataset["ind_y"] = xr.DataArray(ind_y, dims=["id_dim", "NNs"])
         self.dataset["rmin_prf"] = xr.DataArray(rmin_prf, dims=["id_dim", "NNs"])
         self.dataset["ind_good"] = xr.DataArray(ind_good, dims=["Ngood"])
+    def grid_vars_mnth(self, gridded, var_names, limits=[0, 0, 0, 0]):
+        """
+        ADD: DOC STRING
+        """
 
+        nx = gridded.dataset.dims["x_dim"]
+        ny = gridded.dataset.dims["y_dim"]
+        for var_name in var_names:
+            print("gridding: ", var_name)
+            VAR = self.dataset[var_name].values
+            i_var=self.dataset.ind_x.values[:,0]
+            j_var=self.dataset.ind_y.values[:,0]
+            mnth_var = self.dataset.time.values.astype('datetime64[M]').astype(int) % 12 + 1
+
+            Ig = np.nonzero(np.isfinite(VAR))[0]
+
+            var = VAR[Ig]
+            if var_name == 'pea':
+              var[var<0] = 0
+            VAR_g = np.zeros((12, ny, nx))
+            nVAR_g = np.zeros((12, ny, nx))
+            print("Number of profiles:", np.size(Ig))
+            for ip in range(np.size(Ig)):
+                i = i_var[Ig[ip]] #- limits[2]
+                j = j_var[Ig[ip]] #- limits[0]
+                im = int(mnth_var[Ig[ip]]) - 1
+                if j >= 0 and i >= 0 and j< ny and i< nx :
+                    VAR_g[im, j, i] = VAR_g[im, j, i] + var[ip]
+                    nVAR_g[im, j, i] = nVAR_g[im, j, i] + 1
+
+            VAR_g = VAR_g / nVAR_g
+
+            gridded.dataset[f"{var_name}_g"] = xr.DataArray(VAR_g,dims=["mnth","y_dim","x_dim"])
+            gridded.dataset[f"n{var_name}_g"] = xr.DataArray(nVAR_g,dims=["mnth","y_dim","x_dim"])
+
+        if sum(limits) != 0:
+            gridded.dataset = gridded.spatial_subset(gridded.dataset, [limits[2], limits[3]+1, limits[0], limits[1]+1]) # spatial_subset doesn't include last row/colum
+        gridded.dataset["lims"] = xr.DataArray(limits,dims=['corners'])
     def gridded_to_profile_2d(self, gridded, variable, limits=[0, 0, 0, 0], rmax=25.0) -> None:
         """
         Evaluated a gridded data variable on each profile. Here just 2D, but could be extended to 3 or 4D
